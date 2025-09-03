@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Un regalo especial para mi princesa</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Georgia", serif;
+      background: linear-gradient(135deg, #ffe6f0, #fff0f5);
+      color: #333;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    section {
+      padding: 40px 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1, h2 {
+      color: #b33c00;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+    }
+
+    p {
+      max-width: 600px;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    button {
+      padding: 14px 28px;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #b33c00, #e67300);
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 30px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.07);
+      background: linear-gradient(135deg, #993300, #cc5200);
+    }
+
+    /* Carta estilo pergamino */
+    .carta-box {
+      background: #fdf0d5;
+      background-image: url('https://www.transparenttextures.com/patterns/aged-paper.png');
+      border: 2px solid #b3875a;
+      border-radius: 12px;
+      padding: 30px;
+      max-width: 700px;
+      text-align: justify;
+      font-family: "Georgia", serif;
+      font-size: 18px;
+      line-height: 1.8;
+      color: #3e2f1c;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    video {
+      width: 90%;
+      max-width: 400px;
+      border-radius: 15px;
+      margin-top: 20px;
+      border: 4px solid #ff4d6d;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .coupon {
+      background: #fff8e1;
+      padding: 20px;
+      border: 3px dashed #b33c00;
+      border-radius: 15px;
+      margin-top: 20px;
+      max-width: 400px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      animation: fadeIn 2s ease-in-out;
+      font-family: "Georgia", serif;
+      color: #3e2f1c;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <section id="welcome">
+    <h1>💖 Bienvenida, mi amor 💖</h1>
+    <p>Toca el botón para entrar a tu sorpresa especial ✨</p>
+    <button onclick="showSection('carta')">Entrar</button>
+  </section>
+
+  <section id="carta" class="hidden">
+    <h2>📜 Una carta para ti</h2>
+    <div class="carta-box">
+      Mi niña, mi princesa, mi moki oki, mi razón de ser, mi todo. <br><br>
+      Hoy no es solo un día importante en tu vida… también lo es en la mía. Porque hoy cumple años la personita que más amo, con la que quiero compartir cada instante y cada sueño. Desde que pensé en cómo sorprenderte, no encontré mejor manera que hacerlo de una forma distinta: con este código, con esta página, con algo que lleva mi sello y que, desde el inicio, estuvo inspirado en ti.
+      <br><br>
+      Quise preparar un rincón solo tuyo, hecho con mis manos y con todo mi corazón. Y dentro de este espacio, cada regalo que escogí guarda un pedacito de lo que siento:
+      <br><br>
+      🌹 Las rosas son mi forma de decirte, sin palabras, cuánto te admiro, cuánto me inspiras y lo hermosa que eres en mi vida. <br>
+      🍫 El chocolate representa la dulzura que me regalas todos los días con tu risa, con tus gestos y con tu manera de mirarme. <br>
+      ✨ El perfume es para que cada vez que lo uses, sientas en su aroma un pedacito de mí, acompañándote como un abrazo invisible.
+      <br><br>
+      Pero quiero que lo sepas bien: aunque todo esto lo planeé con amor, ningún regalo es más importante que tú. Tú eres la razón de esta carta, de esta página y de mi felicidad. Hoy el mundo celebra tu cumpleaños, y yo celebro el privilegio de vivirlo contigo.
+      <br><br>
+      Feliz cumpleaños, mi amor. Gracias por ser tú, por existir y por convertir mi vida en algo tan hermoso.
+      <br><br>
+      Con todo mi corazón, <br> Sebas 💙
+    </div>
+    <button onclick="showSection('fotos')">Siguiente ➡️</button>
+  </section>
+
+  <section id="fotos" class="hidden">
+    <h2>📸 Nuestros momentos</h2>
+    <p>Haz clic en el botón para ver nuestra galería completa 💖</p>
+    
+    <button onclick="openGallery()">Abrir galería 📷</button>
+
+    <button onclick="showSection('video')">Siguiente ➡️</button>
+  </section>
+
+  <section id="video" class="hidden">
+    <h2>🎥 Un video especial</h2>
+    <video controls>
+      <source src="video.mp4" type="video/mp4">
+      Tu navegador no soporta videos.
+    </video>
+    <button onclick="showSection('final')">Final ➡️</button>
+  </section>
+
+  <section id="final" class="hidden">
+    <h2>✨ Gracias por ser mi todo ✨</h2>
+    <p>Te amo más de lo que las palabras pueden decir 💕</p>
+    <button onclick="showCoupon()">Descubrir sorpresa final 🎁</button>
+    <div id="coupon" class="coupon hidden">
+      <h3>🎉 Cupón especial 🎉</h3>
+      <p>Válido por: <strong>Una cena romántica conmigo 🍷🍝</strong></p>
+      <p>Redimible en cualquier momento, solo dilo y será tuyo 💖</p>
+    </div>
+  </section>
+
+  <script>
+    function showSection(id) {
+      document.querySelectorAll("section").forEach(sec => sec.classList.add("hidden"));
+      document.getElementById(id).classList.remove("hidden");
+    }
+
+    function showCoupon() {
+      document.getElementById("coupon").classList.remove("hidden");
+    }
+
+    // 🔗 Abrir galería en ventana emergente
+    function openGallery() {
+      window.open(
+        "https://myalbum.com/album/BTY3AhbfKhaE8J/",
+        "Galería",
+        "width=1000,height=700,scrollbars=yes,resizable=yes"
+      );
+    }
+  </script>
+
+</body>
+</html>
